@@ -28,11 +28,15 @@
     setImage('demo-view2', d.views[1], 'View 2, ' + where);
     setImage('demo-map', d.map, 'Bird’s-eye map of ' + where + ': VGGT places the camera of view 2 ' +
       d.rot + '° away from its true orientation');
-    document.getElementById('demo-err').textContent = d.err + '°';
+    // static/js/lively.js turns the dial and counts the error up; without it the number is set directly
+    if (window.geocondDial) { window.geocondDial(d.err); } else { document.getElementById('demo-err').textContent = d.err + '°'; }
     document.getElementById('demo-native-value').textContent = ordinal(d.native_pct);
     document.getElementById('demo-geocond-value').textContent = ordinal(d.geocond_pct);
-    document.getElementById('demo-native-bar').style.width = d.native_pct + '%';
-    document.getElementById('demo-geocond-bar').style.width = d.geocond_pct + '%';
+    // set the meters one frame later so that they fill from zero on the first render
+    requestAnimationFrame(function () {
+      document.getElementById('demo-native-bar').style.width = d.native_pct + '%';
+      document.getElementById('demo-geocond-bar').style.width = d.geocond_pct + '%';
+    });
     document.getElementById('demo-scale').textContent = 'Among the ' + d.n_pairs + ' held-out ' + d.dataset +
       ' pairs; higher means less trustworthy. Both scores come from the same VGGT forward pass.';
     var shared = d.overlap < 0.01 ? 'share almost no visible surface' : 'overlap only partly';

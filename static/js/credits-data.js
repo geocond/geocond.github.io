@@ -80,6 +80,28 @@ window.CREDITS = {
   },
   {
    "scene": "Alamgiri Gate",
+   "file": "Alamgiri_Gate_built_during_the_reign_of_Emperor_Aurangzeb.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Alamgiri_Gate_built_during_the_reign_of_Emperor_Aurangzeb.jpg",
+   "author": "S4saifullah",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alamgiri Gate",
+   "file": "Lahore_Fort-1.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Lahore_Fort-1.JPG",
+   "author": "Shahbazali4u",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alamgiri Gate",
    "file": "Lahore_Fort_(Shahi_Qila).JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Lahore_Fort_(Shahi_Qila).JPG",
    "author": "Rana Ahsan Chohan",
@@ -113,6 +135,17 @@ window.CREDITS = {
   },
   {
    "scene": "Alamgiri Gate",
+   "file": "Lahore_Fort_Damn_Cruze_20180422_112219.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Lahore_Fort_Damn_Cruze_20180422_112219.jpg",
+   "author": "Shahzaib Damn Cruze",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alamgiri Gate",
    "file": "Shahi_qila_gate,_and_huzuri_baag_view.jpg",
    "url": "https://commons.wikimedia.org/wiki/File:Shahi_qila_gate,_and_huzuri_baag_view.jpg",
    "author": "مھتاب احمد",
@@ -123,6 +156,61 @@ window.CREDITS = {
    ]
   },
   {
+   "scene": "Alamgiri Gate",
+   "file": "Side_Elevation,_Alamgiri_Gate,_Lahore_Fort.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Side_Elevation,_Alamgiri_Gate,_Lahore_Fort.jpg",
+   "author": "Hhaarroonn",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alamgiri Gate",
+   "file": "The_Strength_of_the_Mughals.jpeg",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Strength_of_the_Mughals.jpeg",
+   "author": "Dasa2344",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alimbeg house (Tetovo)",
+   "file": "Historic_architectural_facility_22.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Historic_architectural_facility_22.JPG",
+   "author": "Делфина",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alimbeg house (Tetovo)",
+   "file": "Historic_architectural_facility_23.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Historic_architectural_facility_23.JPG",
+   "author": "Делфина",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Alimbeg house (Tetovo)",
+   "file": "Historic_architectural_facility_43.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Historic_architectural_facility_43.JPG",
+   "author": "Делфина",
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
    "scene": "Alimbeg house (Tetovo)",
    "file": "Historic_architectural_facility_44.JPG",
    "url": "https://commons.wikimedia.org/wiki/File:Historic_architectural_facility_44.JPG",
@@ -130,6 +218,7 @@ window.CREDITS = {
    "licence": "CC BY-SA 3.0",
    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
    "used": [
+    "method animation",
     "opening example"
    ]
   },
@@ -164,6 +253,17 @@ window.CREDITS = {
    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
    "used": [
     "gallery"
+   ]
+  },
+  {
+   "scene": "Alimbeg house (Tetovo)",
+   "file": "Stara_Bolnica_TE_(12).JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Stara_Bolnica_TE_(12).JPG",
+   "author": "Raso mk",
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "used": [
+    "method animation"
    ]
   },
   {
@@ -318,6 +418,61 @@ window.CREDITS = {
    "licence_url": "https://creativecommons.org/licenses/by/2.0",
    "used": [
     "gallery"
+   ]
+  },
+  {
+   "scene": "Altice Arena",
+   "file": "Web_Summit_2018_-_Media_IMG_5049_(44353447114).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Media_IMG_5049_(44353447114).jpg",
+   "author": "Web Summit",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Altice Arena",
+   "file": "Web_Summit_2018_-_Media_IMG_5051_(43260865340).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Media_IMG_5051_(43260865340).jpg",
+   "author": "Web Summit",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Altice Arena",
+   "file": "Web_Summit_2018_-_Media_IMG_5125_(45073155221).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Media_IMG_5125_(45073155221).jpg",
+   "author": "Web Summit",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Altice Arena",
+   "file": "Web_Summit_2018_-_Media_IMG_5129_(44162217355).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Media_IMG_5129_(44162217355).jpg",
+   "author": "Web Summit",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "used": [
+    "method animation"
+   ]
+  },
+  {
+   "scene": "Altice Arena",
+   "file": "Web_Summit_2018_-_Media_IMG_5130_(44162217895).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Web_Summit_2018_-_Media_IMG_5130_(44162217895).jpg",
+   "author": "Web Summit",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "used": [
+    "method animation"
    ]
   },
   {

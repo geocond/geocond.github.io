@@ -15,28 +15,30 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23138d75'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a7074'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
 <!-- ================================================================ title -->
 <section class="hero is-header">
   <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-2 publication-title">
-            <span class="method">GeoCond</span>: A Conditioning-Aware Reliability Adapter for Feed-Forward 3D Reconstruction
+    <div class="container is-max-widescreen">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 class="title publication-title">
+            <span class="method">GeoCond</span><span class="visually-hidden">: </span>
+            <span class="title-rest">A Conditioning-Aware Reliability Adapter for Feed-Forward 3D Reconstruction</span>
           </h1>
           <p class="publication-subtitle">Know when to trust feed-forward 3D</p>
 
-          <div class="is-size-5 publication-authors">
+          <div class="publication-authors">
             <span class="author-block">David Ahmedt-Aristizabal<sup>1</sup>,</span>
             <span class="author-block">Mohammad Ali Armin<sup>1</sup>,</span>
             <span class="author-block">Russell Tsuchida<sup>2</sup>,</span>
@@ -77,6 +79,17 @@
             </span>
           </div>
         </div>
+        <figure class="hero-anim" aria-label="Schematic animation: six cameras around a point cloud, with one trust decision per camera pair">
+          <canvas id="hero-canvas" width="560" height="420"></canvas>
+          <figcaption>
+            <ul class="hero-legend">
+              <li><span class="key is-keep"></span>keep</li>
+              <li><span class="key is-refine"></span>refine</li>
+              <li><span class="key is-prune"></span>prune</li>
+            </ul>
+            <span class="hero-note">Schematic: one trust decision per camera pair</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </div>
@@ -114,8 +127,22 @@
           </div>
           <div class="demo-verdict">
             <div class="demo-error">
-              <div class="demo-key">VGGT pose error</div>
-              <div class="demo-error-value" id="demo-err"></div>
+              <div>
+                <div class="demo-key">VGGT pose error</div>
+                <div class="demo-error-value" id="demo-err"></div>
+              </div>
+              <svg class="dial" id="demo-dial" viewBox="-52 -52 104 104" role="img"
+                   aria-label="Dial: the angle between VGGT's camera orientation and the true one">
+                <circle class="dial-face" r="46"></circle>
+                <g class="dial-ticks"></g>
+                <path class="dial-arc" d="M0,0"></path>
+                <line class="dial-true" x1="0" y1="0" x2="0" y2="-42"></line>
+                <g class="dial-needle">
+                  <line x1="0" y1="0" x2="0" y2="-38"></line>
+                  <path d="M0,-46 L-5,-36 L5,-36 Z"></path>
+                </g>
+                <circle class="dial-hub" r="3.2"></circle>
+              </svg>
             </div>
             <div class="demo-key">Uncertainty percentile</div>
             <div class="meter">
@@ -144,11 +171,32 @@
     <div class="hero-body">
       <img src="static/images/teaser.webp" width="1621" height="836"
            alt="Three pipelines: feed-forward only, where pose-level trust is not explicit; always refine, where bundle adjustment helps supported pairs but can harm weak ones; and GeoCond, which adds a head on the frozen backbone that outputs pose uncertainty and a refinement gate and routes each pair to keep, refine, prune or capture more.">
-      <p class="tldr">
-        <strong>TL;DR</strong>: GeoCond attaches a 19.6k-parameter head to a frozen VGGT. From the same single
-        forward pass it predicts how far each relative camera pose can be trusted and whether bundle adjustment
-        is likely to improve it or make it worse.
-      </p>
+      <div class="claim-band reveal">
+        <p class="claim-question">When should we trust a feed-forward 3D reconstruction?</p>
+        <p class="tldr">
+          <strong>TL;DR</strong>: GeoCond attaches a 19.6k-parameter head to a frozen VGGT. From the same single
+          forward pass it predicts how far each relative camera pose can be trusted and whether bundle adjustment
+          is likely to improve it or make it worse.
+        </p>
+      </div>
+      <div class="headline-stats">
+        <div class="headline reveal">
+          <div class="headline-value"><span class="was">0.32</span><span class="arrow">&rarr;</span><span data-count="0.20">0.20</span></div>
+          <div class="headline-label">Out-of-distribution AUSE &darr;, native confidence &rarr; GeoCond (0.21 when trained on indoor scenes only)</div>
+        </div>
+        <div class="headline reveal">
+          <div class="headline-value is-triple"><span class="was is-bad">38.4</span><span class="dot">&middot;</span><span data-count="58.4">58.4</span><span class="dot">&middot;</span><span class="was">60.3</span></div>
+          <div class="headline-label">Out-of-distribution AUC@30 &uarr;: always run bundle adjustment &middot; GeoCond gate &middot; feed-forward only</div>
+        </div>
+        <div class="headline reveal">
+          <div class="headline-value"><span class="was">36%</span><span class="arrow">&rarr;</span><span data-count="64" data-suffix="%">64%</span></div>
+          <div class="headline-label">Pose pseudo-labels kept at a 10% catastrophic-label target, native confidence &rarr; GeoCond</div>
+        </div>
+        <div class="headline reveal">
+          <div class="headline-value"><span data-count="19.6" data-suffix="k">19.6k</span><span class="dot">&middot;</span><span data-count="0.17" data-suffix=" ms">0.17 ms</span></div>
+          <div class="headline-label">Head parameters &middot; time per ten pairs, 0.2% of one backbone pass</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -194,57 +242,85 @@
 <section class="section" id="failures">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Feed-forward poses fail where the geometry is ill-conditioned</h2>
-    <div class="columns is-vcentered">
-      <div class="column is-5">
-        <figure class="figure">
-          <a href="static/images/parallax.png" target="_blank" rel="noopener">
-            <img src="static/images/parallax.png" width="1029" height="729" loading="lazy"
-                 alt="Bar and line chart: median VGGT pose error falls from 17.4 degrees at 0 to 1 degree parallax to about 3 degrees above 15 degrees parallax, and the orbit-variance uncertainty follows the same trend.">
-          </a>
-          <figcaption>VGGT pose error (bars) and orbit-variance uncertainty (line) across parallax buckets on
-            7-Scenes.</figcaption>
-        </figure>
+    <div class="content has-text-justified lead">
+      <p>
+        On 7-Scenes (heads), VGGT's median relative-pose error rises from about 3.0&deg; at high parallax to
+        17.4&deg; below 1&deg; parallax, and 22% of those low-parallax pairs exceed 30&deg;. Low overlap and large
+        relative rotation have the same effect. The orbit variance, the spread of a pose when the frozen backbone is
+        re-run on permuted frame orders, follows the error closely; it is the training-time teacher of GeoCond-O.
+        VGGT's native per-pixel confidence does not follow the error.
+      </p>
+    </div>
+
+    <div class="columns viz-row">
+      <div class="column is-6">
+        <div class="viz-card reveal">
+          <h4 class="viz-title">Pose error and orbit variance rise as parallax falls</h4>
+          <svg id="parallax-chart" class="parallax-chart" viewBox="0 0 420 290" role="img"
+               aria-label="Bar and line chart on 7-Scenes heads: median VGGT pose error per ground-truth parallax bin is 17.4 degrees below 1 degree, 6.5 at 1 to 5, 3.6 at 5 to 15, 3.0 at 15 to 30 and 3.0 at 30 to 90 degrees; the orbit-variance teacher falls from 5.8 to 2.1, 1.0, 0.9 and 0.8 degrees."></svg>
+          <ul class="viz-legend">
+            <li><span class="key is-error"></span>VGGT median pose error</li>
+            <li><span class="key is-orbit"></span>orbit variance (K-pass teacher, training only)</li>
+          </ul>
+          <p class="viz-note">7-Scenes heads, 2,200 pairs binned by ground-truth triangulation parallax; n per bin
+            under each label. Select a bin to show its geometry and numbers in the explainer.</p>
+        </div>
       </div>
-      <div class="column is-7">
-        <div class="content has-text-justified lead">
-          <p>
-            On 7-Scenes, VGGT's median relative-pose error rises from about 3.0&deg; at high parallax to
-            17.4&deg; below 1&deg; parallax, and 22% of those low-parallax pairs exceed 30&deg;. Low overlap and
-            large relative rotation have the same effect. The orbit variance, the spread of a pose when the frozen
-            backbone is re-run on permuted frame orders, follows the error closely. VGGT's native per-pixel
-            confidence does not.
-          </p>
-          <p>
-            The pattern repeats on MegaUnScene (outdoor, extreme views), MegaDepth-1500 and ScanNet-1500: a
-            conditioning-based score ranks pose error better than native confidence on all six evaluation sets in the paper.
-          </p>
+      <div class="column is-6">
+        <div class="viz-card reveal">
+          <h4 class="viz-title">Why low parallax hurts</h4>
+          <svg id="parallax-geo" class="parallax-geo" viewBox="0 0 360 250" role="img"
+               aria-label="Schematic: two cameras observe one point. As the angle between their viewing rays shrinks, the region where the rays agree stretches along the depth direction."></svg>
+          <div class="geo-readout" aria-live="polite">
+            <div><span class="ro-key">parallax bin</span><span class="ro-val" id="geo-bin"></span></div>
+            <div><span class="ro-key">VGGT median error</span><span class="ro-val is-error" id="geo-err"></span></div>
+            <div><span class="ro-key">orbit variance</span><span class="ro-val is-orbit" id="geo-orbit"></span></div>
+            <div><span class="ro-key">error &gt; 30&deg;</span><span class="ro-val" id="geo-cat"></span></div>
+          </div>
+          <div class="geo-controls">
+            <button type="button" class="geo-play" id="geo-play" aria-label="Pause the animation"><i class="fas fa-pause"></i></button>
+            <div class="buttons has-addons" id="geo-bins"></div>
+          </div>
+          <p class="viz-note">Schematic geometry, not to scale: the shaded wedges are the same small direction error on
+            each viewing ray. The readouts are measured on the bins of the chart.</p>
         </div>
       </div>
     </div>
 
+    <div class="content has-text-justified" style="margin-top: 1.25rem;">
+      <p>
+        The pattern repeats on MegaUnScene (outdoor, extreme views), MegaDepth-1500 and ScanNet-1500. A
+        conditioning-based score (the orbit-variance teacher on 7-Scenes and MegaUnScene, the GeoCond head on
+        MegaDepth-1500 and ScanNet-1500) ranks pose error better than native confidence on all six evaluation sets of
+        Table 1 in the paper.
+      </p>
+    </div>
+
     <div class="columns is-multiline stats">
       <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">17.4&deg;<span class="vs">vs</span><span class="base">3.0&deg;</span></div>
-          <div class="stat-label">median error below 1&deg; parallax vs. at high parallax (7-Scenes)</div>
+        <div class="stat reveal">
+          <div class="value"><span data-count="17.4" data-suffix="&deg;">17.4&deg;</span><span class="vs">vs</span><span class="base">3.0&deg;</span></div>
+          <div class="stat-label">median pose error below 1&deg; parallax vs. at high parallax (7-Scenes heads)</div>
         </div>
       </div>
       <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">44.2&deg;<span class="vs">vs</span><span class="base">3.3&deg;</span></div>
-          <div class="stat-label">the same contrast on MegaUnScene outdoor extreme-view pairs</div>
+        <div class="stat reveal">
+          <div class="value"><span data-count="44.2" data-suffix="&deg;">44.2&deg;</span><span class="vs">vs</span><span class="base">3.3&deg;</span></div>
+          <div class="stat-label">median pose error below 1&deg; vs. above 15&deg; parallax on MegaUnScene outdoor
+            extreme-view pairs (35 pairs below 1&deg;)</div>
         </div>
       </div>
       <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">54%</div>
+        <div class="stat reveal">
+          <div class="value"><span data-count="54" data-suffix="%">54%</span></div>
           <div class="stat-label">of 7-Scenes office pairs with overlap &lt; 0.01 fail catastrophically (error &gt; 30&deg;)</div>
         </div>
       </div>
       <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">0.163<span class="vs">vs</span><span class="base">0.323</span></div>
-          <div class="stat-label">AUSE of a conditioning-based score vs. native confidence on MegaUnScene (lower is better)</div>
+        <div class="stat reveal">
+          <div class="value"><span data-count="0.251">0.251</span><span class="vs">vs</span><span class="base">0.429</span></div>
+          <div class="stat-label">AUSE of GeoCond vs. native confidence on MegaUnScene pairs with overlap below 0.01
+            (0.357 vs. 0.547 at rotation &ge; 90&deg;; lower is better)</div>
         </div>
       </div>
     </div>
@@ -303,49 +379,110 @@
         refine-or-keep decision, (3) downstream use of the uncertainty in pose-graph fusion.</figcaption>
     </figure>
 
-    <div class="columns is-multiline" style="margin-top: 1.25rem;">
-      <div class="column is-4-desktop is-12-tablet">
-        <div class="card-panel">
-          <h4>Seven inputs per pair</h4>
-          <p>All computed from the backbone's own predictions in the single forward pass.</p>
-          <p style="margin-top: 0.5rem;"><b>Geometric conditioning cues</b></p>
-          <ul>
-            <li>triangulation parallax</li>
-            <li>co-visibility (overlap)</li>
-            <li>baseline</li>
-            <li>relative rotation</li>
-          </ul>
-          <p style="margin-top: 0.5rem;"><b>Backbone stability signals</b></p>
-          <ul>
-            <li>camera-head rotation and translation correction across its iterations</li>
-            <li>native depth confidence</li>
-          </ul>
+    <div class="columns" style="margin-top: 1.25rem;">
+      <div class="column is-7">
+        <div class="card-panel reveal">
+          <h4>Seven scalar inputs per pair, from one forward pass</h4>
+          <p class="chip-group-label is-geo">4 geometric conditioning cues</p>
+          <div class="chips">
+            <span class="chip is-geo">Parallax</span>
+            <span class="chip is-geo">Co-visibility</span>
+            <span class="chip is-geo">Baseline</span>
+            <span class="chip is-geo">Relative rotation</span>
+          </div>
+          <p class="chip-group-label is-stab">3 backbone stability signals</p>
+          <div class="chips">
+            <span class="chip is-stab">Rotation correction</span>
+            <span class="chip is-stab">Translation correction</span>
+            <span class="chip is-stab">Native confidence</span>
+          </div>
+          <p class="chip-note">The two corrections are the first-to-last change made by VGGT's iterative camera head.
+            The head also reads the feed-forward relative pose itself.</p>
         </div>
       </div>
-      <div class="column is-4-desktop is-12-tablet">
-        <div class="card-panel">
+      <div class="column is-5">
+        <div class="card-panel reveal">
           <h4>Two outputs</h4>
           <ul>
             <li><b>Pose uncertainty u<sub>ij</sub></b>: ranks, prunes, calibrates or weights relative poses.</li>
             <li><b>Refinement gate g<sub>ij</sub></b>: keep the feed-forward pose, or run light bundle adjustment.</li>
           </ul>
-          <p style="margin-top: 0.75rem;">
-            The head has 19.6k parameters and takes 0.17&nbsp;ms per ten pairs, 0.2% of a 95.6&nbsp;ms VGGT pass.
-            The conditioning scalars add 3.5&nbsp;ms per five-frame tuple on the GPU; one bundle-adjustment call
-            costs 4.0&nbsp;s.
-          </p>
         </div>
       </div>
-      <div class="column is-4-desktop is-12-tablet">
-        <div class="card-panel">
-          <h4>Three ways to supervise the uncertainty</h4>
-          <p><span class="tag variant">GeoCond-O</span> orbit-distilled (default): spread of the relative pose over
-            K&nbsp;=&nbsp;6 frame permutations. Training-time only.</p>
-          <p style="margin-top: 0.5rem;"><span class="tag variant">GeoCond-E</span> error-supervised: pose error,
-            where target-domain labels exist.</p>
-          <p style="margin-top: 0.5rem;"><span class="tag variant">GeoCond-C</span> cycle-distilled: loop-closure
-            residuals of independent pose graphs. No ground truth needed, and it works for permutation-equivariant
-            backbones, where orbit variance vanishes.</p>
+    </div>
+
+    <div class="columns is-multiline tiles">
+      <div class="column is-3-desktop is-6-tablet is-6-mobile">
+        <div class="tile-stat reveal"><i class="fas fa-snowflake" aria-hidden="true"></i>
+          <div class="tile-value">Frozen</div><div class="tile-label">backbone; only the head is trained</div></div>
+      </div>
+      <div class="column is-3-desktop is-6-tablet is-6-mobile">
+        <div class="tile-stat reveal"><i class="fas fa-microchip" aria-hidden="true"></i>
+          <div class="tile-value"><span data-count="19.6" data-suffix="k">19.6k</span></div><div class="tile-label">head parameters (a small MLP)</div></div>
+      </div>
+      <div class="column is-3-desktop is-6-tablet is-6-mobile">
+        <div class="tile-stat reveal"><i class="fas fa-bolt" aria-hidden="true"></i>
+          <div class="tile-value"><span data-count="0.17" data-suffix=" ms">0.17 ms</span></div><div class="tile-label">head time per ten pairs, 0.2% of a 95.6&nbsp;ms VGGT pass</div></div>
+      </div>
+      <div class="column is-3-desktop is-6-tablet is-6-mobile">
+        <div class="tile-stat reveal"><i class="fas fa-ruler-combined" aria-hidden="true"></i>
+          <div class="tile-value"><span data-count="3.5" data-suffix=" ms">3.5 ms</span></div><div class="tile-label">features per five-frame tuple (batched on the GPU)</div></div>
+      </div>
+    </div>
+    <p class="tiles-note">Measured on an NVIDIA H100. The K&nbsp;=&nbsp;6 orbit teacher is used only during training.
+      One bundle-adjustment call costs about 4&nbsp;s per five-frame tuple, about 40&times; a backbone pass.</p>
+
+    <h3 class="title is-4">Three ways to supervise the uncertainty</h3>
+    <div class="columns">
+      <div class="column is-5">
+        <div class="variant-rows">
+          <div class="variant-row reveal"><span class="variant-badge is-o">O</span>
+            <div><b>GeoCond-O &middot; orbit distillation</b> (default). The spread of the relative pose when the frozen
+              backbone sees the same frames in K&nbsp;=&nbsp;6 different orders. Needed only during training.</div></div>
+          <div class="variant-row reveal"><span class="variant-badge is-e">E</span>
+            <div><b>GeoCond-E &middot; pose error</b>. Trained on the pose error directly, where labelled
+              target-domain poses exist.</div></div>
+          <div class="variant-row reveal"><span class="variant-badge is-c">C</span>
+            <div><b>GeoCond-C &middot; cycle residuals</b>. Loop-closure residuals of independent pose graphs: no
+              ground truth needed, and it works for permutation-equivariant backbones, where orbit variance
+              vanishes.</div></div>
+          <p class="variant-note reveal">The uncertainty output can learn without pose labels; the refinement gate
+            still needs ground-truth poses to know where bundle adjustment helped.</p>
+        </div>
+      </div>
+      <div class="column is-7">
+        <div class="viz-card orbit-card reveal" id="orbit-card">
+          <h4 class="viz-title">The orbit teacher, measured</h4>
+          <div class="orbit-stage">
+            <div class="orbit-strip" id="orbit-strip" aria-hidden="true"></div>
+            <div class="orbit-left">
+              <div class="orbit-arrow" aria-hidden="true"><i class="fas fa-arrow-down"></i></div>
+              <div class="orbit-backbone" id="orbit-backbone">
+                <i class="fas fa-snowflake" aria-hidden="true"></i>
+                <span>frozen VGGT</span>
+                <span class="orbit-order" id="orbit-order"></span>
+              </div>
+              <div class="orbit-arrow">each ordering adds one dot to the plot</div>
+              <div class="orbit-readout" aria-live="polite">
+                <div><span class="ro-key">orbit spread</span><span class="ro-val is-orbit" id="orbit-spread">&ndash;</span></div>
+                <div><span class="ro-key">pose error</span><span class="ro-val is-error" id="orbit-err">&ndash;</span></div>
+              </div>
+            </div>
+            <div class="orbit-right">
+              <svg id="orbit-plot" class="orbit-plot" viewBox="-110 -110 220 220" role="img"
+                   aria-label="Predicted translation directions of the tracked pair under six frame orderings, plotted around their mean direction"></svg>
+            </div>
+          </div>
+          <div class="geo-controls">
+            <button type="button" class="geo-play" id="orbit-play" aria-label="Pause the animation"><i class="fas fa-pause"></i></button>
+            <div class="buttons has-addons" id="orbit-pick"></div>
+          </div>
+          <p class="viz-note" id="orbit-note">The same five photos go through the frozen backbone in six orders; the
+            outlined pair is tracked. Each dot is the direction of its predicted translation, plotted around the
+            mean (rings at 1&deg;, 10&deg;, 30&deg; and 60&deg;, square-root radius); &times;n marks orderings whose
+            directions coincide at this scale. Measured on held-out MegaUnScene
+            pairs at the 5th, 50th and 99th percentile of the spread; the teacher is the mean pairwise angle between
+            the dots.</p>
         </div>
       </div>
     </div>
@@ -415,11 +552,11 @@
         <tbody>
           <tr><td>Native aleatoric (VGGT)</td><td>0.19</td><td>0.32</td><td>&ndash;</td><td>&ndash;</td></tr>
           <tr class="ours"><td>GeoCond-O (mix)</td><td class="best">0.17</td><td class="best">0.20</td><td>53.5</td><td>58.4</td></tr>
-          <tr class="ours"><td>GeoCond-O (7S), zero-shot</td><td>0.21</td><td>0.21</td><td>53.0</td><td>47.8</td></tr>
+          <tr class="ours"><td>GeoCond-O (7S; zero-shot outdoors)</td><td>0.21</td><td>0.21</td><td>53.0</td><td>47.8</td></tr>
           <tr><td>Feed-forward always</td><td>&ndash;</td><td>&ndash;</td><td>51.6</td><td class="best">60.3</td></tr>
           <tr><td>BA always</td><td>&ndash;</td><td>&ndash;</td><td class="best">53.6</td><td>38.4</td></tr>
-          <tr class="sep reference"><td>Orbit variance (K&nbsp;=&nbsp;6, teacher)</td><td>0.17</td><td>0.16</td><td>&ndash;</td><td>&ndash;</td></tr>
-          <tr class="reference"><td>Oracle</td><td>&ndash;</td><td>&ndash;</td><td>56.0</td><td>60.9</td></tr>
+          <tr class="sep reference"><td>Orbit variance teacher (K&nbsp;=&nbsp;6, training only)</td><td>0.17</td><td>0.16</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr class="reference"><td>Oracle gate</td><td>&ndash;</td><td>&ndash;</td><td>56.0</td><td>60.9</td></tr>
         </tbody>
       </table>
     </div>
@@ -448,14 +585,54 @@
       </p>
     </div>
 
-    <figure class="figure is-framed">
-      <a href="static/images/ood_generality.png" target="_blank" rel="noopener">
-        <img src="static/images/ood_generality.png" width="2041" height="816" loading="lazy"
-             alt="Two bar charts on held-out OOD scenes. Left, AUSE: orbit teacher 0.16, native confidence 0.32, GeoCond-O 7S 0.22, GeoCond-O mix 0.21. Right, AUC@30: feed-forward always 60.3, BA always 38.4, 7S gate 46.0, mix gate 57.6, oracle 60.9.">
-      </a>
-      <figcaption>Held-out MegaUnScene scenes, mean and spread over five seeds. <b>Left:</b> uncertainty ranking.
-        <b>Right:</b> refinement policies. These five-seed means differ slightly from the values in the table above.</figcaption>
-    </figure>
+    <div class="columns is-multiline viz-row">
+      <div class="column is-4-desktop is-12-tablet">
+        <div class="viz-card reveal">
+          <h4 class="viz-title">Risk ranking &middot; outdoor AUSE &darr;</h4>
+          <div class="hbars" data-max="0.36">
+            <div class="hbar" data-value="0.32"><div class="hbar-head"><span>Native confidence</span><b>0.32</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="0.21"><div class="hbar-head"><span>GeoCond-O, indoor training only</span><b>0.21</b></div><div class="hbar-track"><div class="hbar-fill is-amber"></div></div></div>
+            <div class="hbar" data-value="0.20"><div class="hbar-head"><span>GeoCond-O (mix), one pass</span><b>0.20</b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+            <div class="hbar-divider">reference</div>
+            <div class="hbar" data-value="0.16"><div class="hbar-head"><span>Orbit teacher, six passes, training only</span><b>0.16</b></div><div class="hbar-track"><div class="hbar-fill is-blue"></div></div></div>
+          </div>
+          <p class="viz-note">Held-out MegaUnScene scenes, values of the table above. The one-pass head approaches its
+            six-pass teacher but does not reach it.</p>
+        </div>
+      </div>
+      <div class="column is-4-desktop is-6-tablet">
+        <div class="viz-card reveal">
+          <h4 class="viz-title">Refine or keep &middot; indoor AUC@30 &uarr;</h4>
+          <div class="hbars" data-max="70" data-tick="56.0" data-tick-label="oracle 56.0">
+            <div class="hbar" data-value="51.6"><div class="hbar-head"><span>Feed-forward always</span><b>51.6</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="53.6"><div class="hbar-head"><span>BA always</span><b>53.6 <em class="delta is-up">+2.0</em></b></div><div class="hbar-track"><div class="hbar-fill is-amber"></div></div></div>
+            <div class="hbar" data-value="53.5"><div class="hbar-head"><span>GeoCond gate (mix)</span><b>53.5 <em class="delta is-up">+1.9</em></b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+            <div class="hbar" data-value="53.0"><div class="hbar-head"><span>GeoCond gate, indoor training only</span><b>53.0 <em class="delta is-up">+1.4</em></b></div><div class="hbar-track"><div class="hbar-fill is-teal-light"></div></div></div>
+          </div>
+          <p class="viz-note">Held-out 7-Scenes office. Differences are against feed-forward always; the dashed
+            line is the oracle gate.</p>
+        </div>
+      </div>
+      <div class="column is-4-desktop is-6-tablet">
+        <div class="viz-card reveal">
+          <h4 class="viz-title">Refine or keep &middot; outdoor AUC@30 &uarr;</h4>
+          <div class="hbars" data-max="70" data-tick="60.9" data-tick-label="oracle 60.9">
+            <div class="hbar" data-value="60.3"><div class="hbar-head"><span>Feed-forward always</span><b>60.3</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="38.4"><div class="hbar-head"><span>BA always</span><b>38.4 <em class="delta is-down">&minus;21.9</em></b></div><div class="hbar-track"><div class="hbar-fill is-coral"></div></div></div>
+            <div class="hbar" data-value="58.4"><div class="hbar-head"><span>GeoCond gate (mix)</span><b>58.4 <em class="delta is-down">&minus;1.9</em></b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+            <div class="hbar" data-value="47.8"><div class="hbar-head"><span>GeoCond gate, indoor training only</span><b>47.8 <em class="delta is-down">&minus;12.5</em></b></div><div class="hbar-track"><div class="hbar-fill is-teal-light"></div></div></div>
+          </div>
+          <p class="viz-note">Held-out MegaUnScene scenes. Differences are against feed-forward always; the dashed
+            line is the oracle gate.</p>
+        </div>
+      </div>
+    </div>
+    <div class="strip reveal">
+      <div class="strip-number"><span data-count="7" data-suffix="%">7%</span></div>
+      <div class="strip-text">of the outdoor test pairs improve with bundle adjustment (40% indoors). The gate avoids
+        the collapse of always refining, but out of distribution it stays below keeping the feed-forward pose, and a
+        gate trained on indoor pairs alone does not transfer.</div>
+    </div>
 
     <h3 class="title is-4">Which features matter</h3>
     <div class="table-wrap">
@@ -534,38 +711,68 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Using the reliability signal</h2>
     <div class="content has-text-centered lead">
-      <p>The same uncertainty drives four downstream decisions. For thresholded decisions it is first Platt-scaled into a failure probability.</p>
+      <p>From a risk estimate to an action: keep, refine, prune, weight or capture more. For thresholded decisions the
+        uncertainty is first Platt-scaled into a failure probability.</p>
     </div>
-    <div class="columns is-multiline stats">
-      <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">64%<span class="vs">vs</span><span class="base">36%</span></div>
-          <div class="stat-label"><b>Curation.</b> Pose pseudo-labels kept on MegaUnScene at a 10% target catastrophic-label
-            rate, against native confidence at the same realised risk.</div>
+    <div class="columns is-multiline decisions">
+      <div class="column is-6">
+        <div class="decision reveal">
+          <div class="decision-head"><span class="decision-num is-teal">1</span><h4>Pseudo-label curation</h4><span class="decision-where">MegaUnScene</span></div>
+          <p>Keep a pose pseudo-label when its uncertainty is below a split-conformal threshold for a 10% catastrophic-label
+            target (error &gt; 30&deg;).</p>
+          <div class="decision-value"><span class="was">36%</span><span class="arrow">&rarr;</span><span data-count="64" data-suffix="%">64%</span></div>
+          <div class="decision-unit">labels kept at the same realised risk &middot; higher is better</div>
+          <div class="hbars is-mini" data-max="100">
+            <div class="hbar" data-value="36"><div class="hbar-head"><span>native confidence</span><b>36%</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="64"><div class="hbar-head"><span>GeoCond</span><b>64%</b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+          </div>
         </div>
       </div>
-      <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">3.0<span class="vs">vs</span><span class="base">3.85</span></div>
-          <div class="stat-label"><b>Capture.</b> Frames needed on average to match the accuracy of all eight, when
-            capture stops on GeoCond's uncertainty for the captured set rather than on native confidence (best fixed
-            count: 4.0).</div>
+      <div class="column is-6">
+        <div class="decision reveal">
+          <div class="decision-head"><span class="decision-num is-amber">2</span><h4>Adaptive capture</h4><span class="decision-where">7-Scenes</span></div>
+          <p>Stop capturing once GeoCond's uncertainty for the captured set is low enough, instead of native
+            confidence.</p>
+          <div class="decision-value"><span class="was">3.85</span><span class="arrow">&rarr;</span><span data-count="3.04">3.04</span></div>
+          <div class="decision-unit">frames to match the accuracy of all eight &middot; lower is better</div>
+          <div class="hbars is-mini" data-max="8">
+            <div class="hbar" data-value="3.85"><div class="hbar-head"><span>native confidence</span><b>3.85</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="3.04"><div class="hbar-head"><span>GeoCond</span><b>3.04</b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+          </div>
+          <p class="decision-foot">Best fixed number of frames: 4.0. The stopping thresholds are chosen on the same captures.</p>
         </div>
       </div>
-      <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">11.6&deg;<span class="vs">vs</span><span class="base">15.1&deg;</span></div>
-          <div class="stat-label"><b>Pose graphs.</b> Median global rotation error on MegaUnScene with an
-            uncertainty-selected spanning tree vs. uniform weighting (oracle 9.6&deg;).</div>
+      <div class="column is-6">
+        <div class="decision reveal">
+          <div class="decision-head"><span class="decision-num is-blue">3</span><h4>Pose-graph fusion</h4><span class="decision-where">MegaUnScene</span></div>
+          <p>Build the spanning tree for rotation averaging from the lowest-uncertainty pairwise poses.</p>
+          <div class="decision-value"><span class="was">15.1&deg;</span><span class="arrow">&rarr;</span><span data-count="11.6" data-suffix="&deg;">11.6&deg;</span></div>
+          <div class="decision-unit">median global rotation error &middot; lower is better</div>
+          <div class="hbars is-mini" data-max="18">
+            <div class="hbar" data-value="15.1"><div class="hbar-head"><span>uniform weighting</span><b>15.1&deg;</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="11.6"><div class="hbar-head"><span>GeoCond-selected tree</span><b>11.6&deg;</b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+          </div>
+          <p class="decision-foot">Native-confidence weighting: 13.9&deg;; GeoCond weighting: 12.7&deg;; oracle: 9.6&deg;.</p>
         </div>
       </div>
-      <div class="column is-3-desktop is-6-tablet">
-        <div class="stat">
-          <div class="value">0.80<span class="vs">vs</span><span class="base">0.66</span></div>
-          <div class="stat-label"><b>Calibration.</b> Out-of-distribution failure AUROC, GeoCond vs. native
-            confidence. After Platt scaling, GeoCond's ECE is 0.038.</div>
+      <div class="column is-6">
+        <div class="decision reveal">
+          <div class="decision-head"><span class="decision-num is-coral">4</span><h4>Failure calibration</h4><span class="decision-where">MegaUnScene</span></div>
+          <p>Platt-scale the uncertainty into a probability that the pose error exceeds 30&deg;.</p>
+          <div class="decision-value"><span class="was">0.66</span><span class="arrow">&rarr;</span><span data-count="0.80">0.80</span></div>
+          <div class="decision-unit">failure AUROC out of distribution &middot; higher is better</div>
+          <div class="hbars is-mini" data-max="1">
+            <div class="hbar" data-value="0.66"><div class="hbar-head"><span>native confidence</span><b>0.66</b></div><div class="hbar-track"><div class="hbar-fill is-grey"></div></div></div>
+            <div class="hbar" data-value="0.80"><div class="hbar-head"><span>GeoCond</span><b>0.80</b></div><div class="hbar-track"><div class="hbar-fill is-teal"></div></div></div>
+          </div>
+          <p class="decision-foot">After scaling, GeoCond's expected calibration error is 0.038.</p>
         </div>
       </div>
+    </div>
+    <div class="strip reveal">
+      <div class="strip-icon"><i class="fas fa-filter" aria-hidden="true"></i></div>
+      <div class="strip-text">The same score also supports selective prediction: abstain from, down-weight or prune
+        the least reliable relative poses.</div>
     </div>
     <figure class="figure is-framed">
       <a href="static/images/pose_graph.png" target="_blank" rel="noopener">
@@ -605,6 +812,19 @@
         </div>
       </div>
     </div>
+    <ol class="flow" aria-label="How GeoCond is used">
+      <li class="flow-step is-backbone reveal"><span class="flow-num">1</span><i class="fas fa-snowflake" aria-hidden="true"></i><span>Frozen 3D backbone</span></li>
+      <li class="flow-step is-trust reveal"><span class="flow-num">2</span><i class="fas fa-shield-halved" aria-hidden="true"></i><span>GeoCond trust signal</span></li>
+      <li class="flow-step is-act reveal"><span class="flow-num">3</span><i class="fas fa-code-branch" aria-hidden="true"></i><span>Keep, refine or prune</span></li>
+      <li class="flow-step is-capture reveal"><span class="flow-num">4</span><i class="fas fa-camera" aria-hidden="true"></i><span>Capture more if needed</span></li>
+    </ol>
+    <div class="limit-box reveal">
+      <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+      <p><b>Limitations.</b> A better reliability ranking does not by itself give better poses. The refinement gate
+        needs labelled pairs from a domain where bundle adjustment behaves as in the target, and gains on other
+        backbones depend on the model and the supervision. Evaluation on full SfM and SLAM trajectories remains
+        future work.</p>
+    </div>
   </div>
 </section>
 
@@ -640,9 +860,10 @@
     <details class="credits" id="credits">
       <summary>Image credits</summary>
       <p>
-        The outdoor photographs in the opening example and the gallery are from Wikimedia Commons, through the
-        MegaUnScene dataset; each keeps the licence of its file page. Point clouds and camera maps are VGGT
-        reconstructions from these photographs.
+        The outdoor photographs in the opening example, the method animation and the gallery are from Wikimedia
+        Commons, through the MegaUnScene dataset; each keeps the licence of its file page. Point clouds and camera
+        maps are VGGT reconstructions from these photographs. The animation at the top of the page is a schematic,
+        not a reconstruction.
       </p>
       <ul id="credits-list"></ul>
     </details>
@@ -652,6 +873,8 @@
 <script src="static/js/demo-data.js"></script>
 <script src="static/js/gallery-data.js"></script>
 <script src="static/js/credits-data.js"></script>
+<script src="static/js/lively-data.js"></script>
+<script src="static/js/lively.js"></script>
 <script src="static/js/index.js"></script>
 </body>
 </html>
